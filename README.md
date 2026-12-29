@@ -55,7 +55,7 @@ Aurora/
 
 ### 1. Clone the repository
 
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone <https://github.com/nibedita14/AURORA-27>
 cd Aurora
 
 ### 2. Create and activate a virtual environment
