@@ -1,0 +1,69 @@
+{% extends "layout.html" %}
+
+{% block title %}
+AURORA'27 | Get In
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <p class="hero-label">IIT KHARAGPUR PRESENTS</p>
+        <h1>
+            <span>Aurora</span>
+            <p>
+            <span style="color: white; font-size: xx-small; letter-spacing: 5px;">&#11212; &#11212; &#11212; &#11212; &#11212; &#11212; &#11212; &#11212; &#11212; &#11212; &#11212; &#11212; &#11212; &#11212; &#11212;</span>
+        </h1>
+        <h2>A Universe of Possibilities...</h2>
+        <p class="hero-description">
+            Three days. Countless experiences. Infinite possibilities.
+            Discover technology, creativity, innovation and culture
+            at one extraordinary university festival.
+        </p>
+        <div class="hero-buttons">
+            <a href="/events" class="primary-btn">Explore Events</a>
+            <a href="/about" class="secondary-btn">Discover Aurora</a>
+        </div>
+        <div class="hero-info">
+            <div>
+                <strong>03</strong>
+                <span>DAYS</span>
+            </div>
+            <div>
+                <strong>12</strong>
+                <span>EVENTS</span>
+            </div>
+            <div>
+                <strong>01</strong>
+                <span>EXPERIENCE</span>
+            </div>
+        </div>
+    </div>
+    <div class="hero-countdown">
+        <p class="countdown-label">THE COUNTDOWN BEGINS</p>
+        <h2>TIME UNTIL AURORA</h2>
+        <div class="countdown-timer">
+            <div class="countdown-unit">
+                <span id="days">00</span>
+                <small>DAYS</small>
+            </div>
+            <div class="countdown-colon">:</div>
+            <div class="countdown-unit">
+                <span id="hours">00</span>
+                <small>HOURS</small>
+            </div>
+            <div class="countdown-colon">:</div>
+            <div class="countdown-unit">
+                <span id="minutes">00</span>
+                <small>MINUTES</small>
+            </div>
+            <div class="countdown-colon">:</div>
+            <div class="countdown-unit">
+                <span id="seconds">00</span>
+                <small>SECONDS</small>
+            </div>
+        </div>
+        <p class="countdown-date">✦ 05 FEBRUARY 2027 ✦</p>
+    </div>
+    </section>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}

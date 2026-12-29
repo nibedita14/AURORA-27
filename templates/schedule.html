@@ -1,0 +1,71 @@
+
+{% extends "layout.html" %}
+
+{% block title %}Schedule | AURORA 2027{% endblock %}
+
+{% block content %}
+    <section class="schedule-section">
+        <div class="schedule-hero">
+            <p class="section-label">AURORA 2027 / THE FESTIVAL PROGRAMME</p>
+            <h1>THE <span>SCHEDULE</span></h1>
+            <p class="schedule-intro">
+            Three days. Countless experiences.
+            Find your events, plan your journey and make every moment count.
+            </p>
+            <div class="schedule-meta">
+                <span>05 — 07 FEBRUARY 2027</span>
+                <span class="meta-divider">✦</span>
+                <span>12 EVENTS</span>
+            </div>
+        </div>
+        <div class="schedule-content">
+            {% for day in schedule_days %}
+            <div class="schedule-day">
+                <div class="day-heading">
+                    <div class="day-number">
+                        <span>DAY</span>
+                        <strong>{{ "%02d"|format(loop.index) }}</strong>
+                    </div>
+                    <div class="day-date">
+                        <h2>{{ day.date.strftime("%A") }}</h2>
+                        <p>{{ day.date.strftime("%d %B %Y") }}</p>
+                    </div>
+                    <div class="day-event-count">
+                        {{ day.events|length }} EVENTS
+                    </div>
+                </div>
+                <div class="timeline">
+                    {% for event in day.events %}
+                        <article class="schedule-event">
+                            <div class="event-time">
+                                <strong>{{ event[4].strftime("%I:%M %p") if event[4] else "TBA" }}</strong>
+                                <span>{{ event[5].strftime("%I:%M %p") if event[5] else "TBA" }}</span>
+                            </div>
+                            <div class="timeline-marker">
+                                <span></span>
+                            </div>
+                            <div class="schedule-event-card">
+                                <div class="schedule-event-top">
+                                    <span class="schedule-category">{{ event[7] }}</span>
+                                    <span class="event-duration">{{ event[4].strftime("%H:%M") if event[4] else "TBA" }}—{{ event[5].strftime("%H:%M") if event[5] else "TBA" }}</span>
+                                </div>
+                                <h3>{{ event[0] }}</h3>
+                                <p class="schedule-description">{{ event[2] }}</p>
+                                <div class="schedule-event-bottom">
+                                    <span>
+                                        <span class="detail-symbol">⌖</span>{{ event[6] or "Venue to be announced" }}</span>
+                                    <a href="{{ url_for('event_detail', slug=event[1]) }}">EXPLORE EVENT <span>↗</span></a>
+                                </div>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endfor %}
+        </div>
+        <div class="schedule-footer">
+            <p>YOUR AURORA EXPERIENCE STARTS HERE.</p>
+            <a href="{{ url_for('events') }}">EXPLORE ALL EVENTS ↗</a>
+        </div>
+    </section>
+{% endblock %}

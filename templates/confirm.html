@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+
+{% block title %}AURORA'27 | Confirmation{% endblock %}
+
+{% block content %}
+    <section class="registration-section">
+        <div class="registration-container success-container">
+            <p class="section-label">AURORA 2027 / REGISTRATION</p>
+            <h1>CONFIRMATION</h1>
+            <div class="aurora-id-card">
+                <h2>{{ event[1] }}</h2>
+                <p>
+                Are you sure you want to register for
+                    <strong>{{ event[1] }}</strong>?
+                </p>
+                    <form method="POST" action="{{ url_for('l_r_events', slug=event[2]) }}">
+                        <button type="submit" class="confirm">
+                    YES, REGISTER
+                        </button>
+                    </form>
+                    <form method="GET" action="{{ url_for('l_r_events', slug=event[2]) }}">
+                        <button type="submit" class="confirm-no">
+                    NO, CANCEL
+                        </button>
+                    </form>
+            </div>
+        </div>
+    </section>
+{% endblock %}

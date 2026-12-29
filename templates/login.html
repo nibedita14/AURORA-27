@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+
+{% block title %}Participant Login{% endblock %}
+
+{% block content %}
+    <section class="registration-section">
+        <div class="registration-container">
+            <p class="section-label">AURORA 2027 / PARTICIPANT PORTAL</p>
+            <h1>WELCOME BACK!</h1>
+            <p class="registration-subtitle">
+            Enter your credentials to access your participant account.
+            </p>
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <div class="flash-message">
+                        {% for message in messages %}
+                            <p>{{ message }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+            <form action="{{ url_for('login') }}" method="POST">
+                <div class="form-group">
+                    <label for="aurora_id">AURORA ID</label>
+                    <input type="text" id="aurora_id" name="aurora_id" placeholder="e.g. AUR27-000123" autocomplete="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+                </div>
+                <button type="submit" class="register-button">
+                LOGIN
+                </button>
+            </form>
+            <p class="login-prompt">
+            Don't have an account?
+                <a href="{{ url_for('register') }}">Register here</a>
+            </p>
+        </div>
+    </section>
+{% endblock %}

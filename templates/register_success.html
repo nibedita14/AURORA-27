@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+
+{% block title %}Registration Successful{% endblock %}
+
+{% block content %}
+    <section class="registration-section">
+        <div class="registration-container success-container">
+            <p class="section-label">AURORA 2027 / REGISTRATION COMPLETE</p>
+            <h1>WELCOME TO AURORA!</h1>
+            <p class="registration-subtitle">
+            Your participant account has been created successfully.
+            </p>
+            <div class="aurora-id-card">
+                <p>YOUR UNIQUE AURORA ID</p>
+                <h2>{{ aurora_id }}</h2>
+                <p class="id-instruction">
+                Keep this ID safe. You will need it to log in
+                and register for events.
+                </p>
+            </div>
+            <a href="{{ url_for('events') }}" class="register-button">EXPLORE EVENTS</a>
+        </div>
+    </section>
+{% endblock %}

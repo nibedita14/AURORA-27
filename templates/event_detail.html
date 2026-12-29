@@ -1,0 +1,479 @@
+{% extends "layout.html" %}
+
+{% block title %}Aurora'27 | {{ event[1] }}{% endblock %}
+
+{% block content %}
+<div class="event-detail-page">
+    <a href="{{ url_for('events') }}" class="back-link">← Back to All Events</a>
+    {% if event[2] in ["bizwars", "startup-sprint"] %}
+        <section class="management-event">
+            <div class="management-hero">
+                <div class="management-topline">
+                    <span>MANAGEMENT / {{ "01" if event[2] == "bizwars" else "02" }}</span>
+                </div>
+                <div class="management-main">
+                    <div class="management-art">
+                        {% if event[2] == "bizwars" %}
+                            <div class="biz-art">
+                                <div class="biz-orbit orbit-one"></div>
+                                <div class="biz-orbit orbit-two"></div>
+                                <span class="art-index">THE CORPORATE ARENA</span>
+                                <div class="biz-graphic">
+                                    <span class="graphic-line"></span>
+                                    <span class="graphic-line"></span>
+                                    <span class="graphic-line"></span>
+                                    <span class="graphic-line"></span>
+                                    <div class="graphic-core">B.</div>
+                                </div>
+                                <div class="biz-art-title">
+                                    STRATEGY<br>
+                                    <span>IN MOTION.</span>
+                                </div>
+                                <span class="art-bottom">THINK / DECIDE / CONQUER</span>
+                            </div>
+                        {% else %}
+                            <div class="startup-art">
+                                <div class="startup-glow"></div>
+                                <span class="art-index">THE STARTUP ECOSYSTEM</span>
+                                <div class="startup-symbol">
+                                    <span class="startup-ring ring-one"></span>
+                                    <span class="startup-ring ring-two"></span>
+                                    <span class="startup-core">S</span>
+                                </div>
+                                <div class="startup-art-title">
+                                    IDEAS<br>
+                                    <span>TAKE OFF.</span>
+                                </div>
+                                <span class="art-bottom">IMAGINE / BUILD / LAUNCH</span>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="management-info">
+                        <h1>
+                            {% if event[2] == "bizwars" %}
+                                BIZ<span>WARS.</span>
+                            {% else %}
+                                STARTUP<br><span>SPRINT.</span>
+                            {% endif %}
+                        </h1>
+                        <div class="management-rule"></div>
+                        <p class="management-description">
+                            {% if event[2] == "bizwars" %}
+                                <strong>BIZWARS</strong> is where business minds meet the thrill of competition. Bringing together aspiring entrepreneurs, strategic thinkers, and future leaders, this event challenges participants to navigate real-world business scenarios, analyse market opportunities, tackle unexpected challenges, and make crucial decisions under pressure. It's a test of more than just business knowledge — it demands creativity, teamwork, leadership, and the ability to turn bold ideas into effective strategies. Every decision matters, every move counts, and only those who can think ahead and adapt quickly will rise above the competition. Step into the boardroom, trust your strategy, and get ready to make your mark!
+                            {% else %}
+                                <strong>STARTUP SPRINT</strong> is where ambitious ideas meet the spirit of entrepreneurship. Bringing together creative thinkers, aspiring entrepreneurs, and problem-solvers, this event challenges participants to transform innovative ideas into promising business ventures. From identifying real-world problems and developing unique solutions to building business models and pitching their vision, every stage demands creativity, strategic thinking, and the courage to take risks. It's not just about coming up with the next big idea; it's about understanding what it takes to turn that idea into reality. So think boldly, build smart, and get ready to launch your vision!
+                            {% endif %}
+                        </p>
+                        <div class="management-keywords">
+                            {% if event[2] == "bizwars" %}
+                                <span>STRATEGY</span>
+                                <span>LEADERSHIP</span>
+                                <span>DECISIONS</span>
+                            {% else %}
+                                <span>ENTREPRENEURSHIP</span>
+                                <span>CREATIVITY</span>
+                                <span>EXECUTION</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    {% elif event[2] in ["danceverse", "soundwave", "frame-it", "pixel-perfect"] %}
+        {% if event[2] == "danceverse" %}
+            <section class="danceverse-page">
+                <div class="cultural-topline">
+                    <span>CULTURAL / {{ "01" if event[2] == "danceverse" }}</span>
+                </div>
+                <div class="danceverse-hero">
+                    <img src="{{ url_for('static', filename='images/danceverse.png') }}" alt="DANCEVERSE event artwork" class="danceverse-hero-image">
+                    <div class="danceverse-hero-overlay"></div>
+                    <div class="danceverse-hero-content">
+                        <p class="danceverse-label">
+                AURORA 2027 PRESENTS
+                        </p>
+                        <h1>DANCE<span>VERSE</span></h1>
+                        <p class="danceverse-tagline">
+                WHERE EVERY MOVEMENT BECOMES A UNIVERSE.
+                        </p>
+                        <div class="danceverse-description">
+                            <div class="danceverse-description-mark">
+                                <span>01</span>
+                                <div></div>
+                                <span>∞</span>
+                            </div>
+                            <div>
+                                <h3>Every movement tells a story.</h3>
+                                <p>
+                    DANCEVERSE is where rhythm takes over, creativity
+                    comes alive, and every movement tells a story.
+                    Bringing together passionate dancers and performers,
+                    this event celebrates the power of dance as an
+                    expression of energy, emotion, and individuality.
+                    From graceful choreography to electrifying
+                    performances, participants get the opportunity to
+                    showcase their talent, experiment with different
+                    styles, and own the stage with confidence.
+                    Whether it's the precision of every step, the
+                    synchronisation of a team, or the magic of a
+                    spontaneous performance, every moment adds to the
+                    spectacle. So feel the beat, find your rhythm,
+                    and let your moves speak louder than words!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="danceverse-light light-one"></div>
+                    <div class="danceverse-light light-two"></div>
+                </div>
+                <section class="danceverse-ending">
+                    <p>ONE UNIVERSE.</p>
+                    <h2>INFINITE EXPRESSIONS.</h2>
+                    <span>LET YOUR MOVEMENTS LIGHT UP AURORA.</span>
+                </section>
+            </section>
+        {% elif event[2] == "soundwave" %}
+            <section class="soundwave-page">
+            <div class="cultural-topline">
+                <span>CULTURAL / 02</span>
+            </div>
+            <div class="soundwave-hero">
+                <img src="{{ url_for('static', filename='images/soundwave.png') }}" alt="SOUNDWAVE event artwork" class="cultural-hero-image">
+                <div class="soundwave-overlay"></div>
+                <div class="soundwave-content">
+                    <p class="soundwave-label">AURORA 2027 PRESENTS</p>
+                    <h1>SOUND<span>WAVE</span></h1>
+                    <p class="soundwave-tagline">
+                    FEEL THE FREQUENCY. OWN THE MOMENT.
+                    </p>
+                    <div class="soundwave-description">
+                        <div class="soundwave-mark">
+                            <span>02</span>
+                            <div></div>
+                            <span>♫</span>
+                        </div>
+                        <div>
+                            <h3>Where every beat finds its voice.</h3>
+                            <p>
+                            <strong>SOUNDWAVE</strong> is where music becomes an experience
+                            and every note brings people together. From
+                            powerful vocals and captivating melodies to
+                            electrifying instrumental performances, this
+                            event celebrates the passion and creativity
+                            of music lovers. Whether you're a solo
+                            performer or part of a musical group, step
+                            into the spotlight, share your sound, and
+                            create moments that resonate long after the
+                            final note. Turn up the volume and let your
+                            music speak!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <section class="soundwave-ending">
+                <p>ONE STAGE.</p>
+                <h2>ENDLESS FREQUENCIES.</h2>
+                <span>LET THE MUSIC TAKE OVER.</span>
+            </section>
+            </section>
+        {%elif event[2] == "frame-it" %}
+            <section class="frameit-page">
+                <div class="cultural-topline">
+                    <span>CULTURAL / 03</span>
+                </div>
+                <div class="frameit-hero">
+                    <img src="{{ url_for('static', filename='images/frame-it.png') }}" alt="FRAME IT event artwork" class="cultural-hero-image">
+                    <div class="frameit-overlay"></div>
+                    <div class="frameit-content">
+                        <p class="frameit-label">AURORA 2027 PRESENTS</p>
+                        <h1>FRAME<span>IT.</span></h1>
+                        <p class="frameit-tagline">
+                    SEE THE WORLD. CAPTURE THE STORY.
+                        </p>
+                        <div class="frameit-description">
+                            <div class="frameit-mark">
+                                <span>03</span>
+                                <div></div>
+                                <span>◈</span>
+                            </div>
+                            <div>
+                                <h3>Every frame holds a thousand stories.</h3>
+                                <p>
+                            FRAME IT is a celebration of perspective,
+                            imagination, and the art of seeing the
+                            extraordinary in the ordinary. Bringing
+                            together photography enthusiasts and visual
+                            storytellers, this event challenges
+                            participants to capture moments that speak
+                            beyond words. From striking compositions to
+                            creative perspectives, every photograph
+                            becomes an opportunity to tell a story.
+                            Explore your surroundings, experiment with
+                            your vision, and turn fleeting moments into
+                            lasting memories. Your perspective. Your
+                            frame. Your story.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <section class="frameit-ending">
+                    <p>ONE PERSPECTIVE.</p>
+                    <h2>INFINITE STORIES.</h2>
+                    <span>CAPTURE WHAT WORDS CANNOT.</span>
+                </section>
+            </section>
+        {% else %}
+            <section class="pixelperfect-page">
+                <div class="cultural-topline">
+                    <span>CULTURAL / 04</span>
+                </div>
+                <div class="pixelperfect-hero">
+                    <img src="{{ url_for('static', filename='images/pixel-perfect.png') }}" alt="PIXEL PERFECT event artwork" class="cultural-hero-image">
+                    <div class="pixelperfect-overlay"></div>
+                    <div class="pixelperfect-content">
+                        <p class="pixelperfect-label">AURORA 2027 PRESENTS</p>
+                        <h1>PIXEL<span>PERFECT.</span></h1>
+                        <p class="pixelperfect-tagline">
+                    CREATE. DESIGN. PIXELATE.
+                        </p>
+                        <div class="pixelperfect-description">
+                            <div class="pixelperfect-mark">
+                                <span>04</span>
+                                <div></div>
+                                <span>▦</span>
+                            </div>
+                            <div>
+                                <h3>Big ideas. One pixel at a time.</h3>
+                                <p>
+                            PIXEL PERFECT is where imagination meets
+                            digital creativity. Bringing together
+                            aspiring designers and visual artists,
+                            this event celebrates the art of transforming
+                            ideas into striking digital creations.
+                            From intricate pixel art to imaginative
+                            visual compositions, participants get to
+                            explore their creativity, experiment with
+                            colours, and bring their ideas to life.
+                            It's all about attention to detail,
+                            originality, and the ability to create
+                            something extraordinary from the smallest
+                            elements. Let your creativity take shape,
+                            one pixel at a time!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <section class="pixelperfect-ending">
+                    <p>EVERY PIXEL MATTERS.</p>
+                    <h2>CREATE YOUR UNIVERSE.</h2>
+                    <span>MAKE EVERY DETAIL COUNT.</span>
+                </section>
+            </section>
+        {% endif %}
+    {% elif event[2] == "cosmic-quest"%}
+        <section class="cosmic-page">
+            <div class="cosmic-header">
+                <span>SPACE AND KNOWLEDGE</span>
+            </div>
+            <div class="cosmic-main">
+                <div class="cosmic-info">
+                    <p class="cosmic-eyebrow">AN INTERSTELLAR KNOWLEDGE CHALLENGE</p>
+                    <h1>
+                        COSMIC<br>
+                        <span>QUEST</span>
+                    </h1>
+                    <div class="cosmic-line"></div>
+                    <p class="cosmic-intro">
+                The universe is vast. Its mysteries are endless.
+                How far can your curiosity take you?
+                Step into a journey through science, astronomy,
+                and the wonders of the unknown.
+                    </p>
+                    <div class="cosmic-line"></div>
+                    <p class="cosmic-intro">
+                <strong>COSMIC QUEST</strong> is an exciting journey into the fascinating world of science, astronomy, and the mysteries of the universe. Bringing together curious minds and passionate explorers, this event challenges participants to test their scientific knowledge, think critically, and unravel intriguing questions about the world beyond our own. From the wonders of distant galaxies to the discoveries that shape our understanding of space and science, every challenge offers an opportunity to learn something new. It's more than just a test of knowledge; it's a celebration of curiosity, imagination, and the spirit of discovery. So sharpen your mind, look beyond the stars, and get ready to embark on a quest into the unknown!
+                    </p>
+                </div>
+                <section class="event-video-section">
+                    <video class="event-video" autoplay muted loop playsinline>
+                    <source src="{{ url_for('static', filename='videos/cosmic-quest.mp4') }}" type="video/mp4">
+                    Your browser does not support video playback.
+                    </video>
+                    <div class="cosmic-briefing">
+                        <div class="cosmic-briefing-heading">
+                            <span>MISSION BRIEFING</span>
+                            <p>THREE DIMENSIONS OF DISCOVERY</p>
+                        </div>
+                        <div class="cosmic-briefing-grid">
+                            <div class="cosmic-brief-card">
+                                <span>01</span>
+                                <h3>EXPLORE</h3>
+                                <p>
+                    Travel through the fascinating world of astronomy
+                    and uncover the wonders of the universe.
+                                </p>
+                            </div>
+                            <div class="cosmic-brief-card">
+                                <span>02</span>
+                                <h3>DISCOVER</h3>
+                                <p>
+                    Challenge your scientific knowledge and discover
+                    the ideas that shape our understanding of nature.
+                                </p>
+                            </div>
+                            <div class="cosmic-brief-card">
+                                <span>03</span>
+                                <h3>DECODE</h3>
+                                <p>
+                    Put your reasoning, curiosity, and problem-solving
+                    abilities to the test.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+    {% elif event[2] == "game-on" %}
+        <section class="gameon-showcase">
+            <div class="gameon-header">
+                <span>GAMING / 01</span>
+            </div>
+            <div class="gameon-main">
+                <div class="gameon-title">
+                    <h1>GAME<span>ON</span></h1>
+                </div>
+                <div class="gameon-description">
+                    <h2>Every move counts.</h2>
+                    <p>
+                GAME ON brings together gaming enthusiasts for an
+                exciting competition where quick reflexes, sharp
+                strategies, and a competitive spirit make all the
+                difference. Step into the arena, take on challenging
+                opponents, and prove your skills across thrilling
+                gaming battles. Whether you're a casual player or
+                a seasoned gamer, get ready to test your limits,
+                outplay your rivals, and fight your way to victory.
+                The game is on — are you ready?
+                    </p>
+                    <div class="gameon-stats">
+                        <div>
+                            <strong>01</strong>
+                            <span>PLAYER READY</span>
+                        </div>
+                        <div>
+                            <strong>∞</strong>
+                            <span>LEVELS OF FUN</span>
+                        </div>
+                        <div>
+                            <strong>GG</strong>
+                            <span>GAME ON</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    {% else %}
+        <section class="event-showcase">
+            <p class="section-label" style="font-size: xx-small">TECHNICAL / {{ "01" if event[2] == "robo-rush" else "02" if event[2] == "codestorm" else "03" if event[2] == "circuit-breaker" else "04" }}</p>
+            <div class="event-info">
+                <h1>{{ event[1] }}</h1>
+                {% if event[2] == "robo-rush" %}
+                    <p class="description">
+                        <strong>Robotics X Adrenaline Rush = ROBO RUSH</strong> ... The event brings together some of the most creative and technically skilled minds, as teams put their self-designed robots to the ultimate test in an electrifying battle arena. Watching these machines clash, manoeuvre, and compete is nothing short of thrilling, but what makes the event truly special is the effort behind every robot — countless hours of brainstorming, designing, building, coding, and troubleshooting. From powerful engineering concepts to quick strategic decisions, every match is a showcase of innovation, teamwork, and determination. Ready for a full on Adrenaline Rush?!
+                    </p>
+                {% endif %}
+                {% if event[2] == "codestorm" %}
+                    <p class="description">
+                        <strong>Code X Brainstorm = Codestorm</strong> - one of the exciting competitions at Aurora, brings together coding enthusiasts and competitive programmers for an intense test of logic, speed, and problem-solving skills. Participants go head-to-head in a series of challenging programming problems that demand sharp thinking, efficient algorithms, and precision under pressure. Whether you're an experienced competitive programmer or an aspiring coder ready to test your skills, this is the perfect platform to challenge yourself, compete with some of the brightest minds, and experience the thrill of competitive programming. Get ready to think fast, code smart, and climb your way to the top!
+                    </p>
+                {% endif %}
+                {% if event[2] == "circuit-breaker" %}
+                    <p class="description">
+                    Electricity powers the world, but understanding its flow is what makes an engineer. <strong>Circuit Breaker</strong> is an electrifying challenge that puts your electronics knowledge, logical reasoning, and practical problem-solving skills to the test. From decoding circuit behaviour and tracking down faults to designing functional solutions, participants will navigate challenges that demand precision, creativity, and technical understanding. Whether you're passionate about electronics or curious about how things work behind the circuits, get ready to connect your ideas and engineer your way to victory!
+                    </p>
+                {% endif %}
+                {% if event[2] == "innovate-x" %}
+                    <p class="description">
+                        <strong>INNOVATE X</strong> is where curious minds, bold ideas, and creative problem-solvers come together to turn imagination into something real. It's not just about building impressive projects or presenting fancy prototypes; it's about spotting everyday problems, questioning the way things work, and coming up with solutions that could make a difference. Whether it's a clever technological concept, an unconventional design, or an idea that has the potential to shape tomorrow, every creation has a story behind it. So bring your wildest ideas, think beyond the obvious, and show the world what happens when curiosity meets innovation. 
+                    </p>
+                {% endif %}
+            </div>
+            <div class="event-media">
+                {% if event[2] == "robo-rush" %}
+                <section class="event-video-section">
+                    <video class="event-video" autoplay muted loop playsinline>
+                    <source src="{{ url_for('static', filename='videos/robo-rush.mp4') }}" type="video/mp4">
+                    Your browser does not support video playback.
+                    </video>
+                </section>
+                {% endif %}
+                {% if event[2] == "codestorm" %}
+                <section class="event-video-section">
+                    <video class="event-video" autoplay muted loop playsinline>
+                    <source src="{{ url_for('static', filename='videos/codestorm.mp4') }}" type="video/mp4">
+                    Your browser does not support video playback.
+                    </video>
+                </section>
+                {% endif %}
+                {% if event[2] == "circuit-breaker" %}
+                <section class="event-video-section">
+                    <video class="event-video" autoplay muted loop playsinline>
+                    <source src="{{ url_for('static', filename='videos/circuit-breaker.mp4') }}" type="video/mp4">
+                    Your browser does not support video playback.
+                    </video>
+                </section>
+                {% endif %}
+                {% if event[2] == "innovate-x" %}
+                <section class="event-video-section">
+                    <video class="event-video" autoplay muted loop playsinline>
+                    <source src="{{ url_for('static', filename='videos/innovate-x.mp4') }}" type="video/mp4">
+                    Your browser does not support video playback.
+                    </video>
+                </section>
+                {% endif %}
+            </div>
+        </section>
+    {% endif %}
+    <section class="event-bottom">
+        <div class="event-detail-meta">
+            <div class="meta-item">
+                <span>EVENT DATE</span>
+                <strong>{{ event[4] if event[4] else "To Be Announced" }}</strong>
+            </div>
+            <div class="meta-item">
+                <span>EVENT TIME</span>
+                <strong>
+                {% if event[5] and event[6] %}
+                    {{ event[5].strftime("%I:%M %p") }} - {{ event[6].strftime("%I:%M %p") }}
+                {% else %}
+                    To Be Announced
+                {% endif %}
+                </strong>
+            </div>
+            <div class="meta-item">
+                <span>VENUE</span>
+                <strong>{{ event[7] if event[7] else "To Be Announced" }}</strong>
+            </div>
+            <div class="meta-item">
+                <span>TEAM SIZE</span>
+                <strong>
+                    {% if event[8] == event[9] %}
+                        {{ event[8] }} Participant(s)
+                    {% else %}
+                        {{ event[8] }}–{{ event[9] }} Participants
+                    {% endif %}
+                </strong>
+            </div>
+        </div>
+        {% if event[10] %}
+            <a href="{{ url_for('l_r_events', slug=event[2]) }}" class="nav-register">Register for This Event ↗</a>
+        {% else %}
+            <p class="registration-closed">Registrations are currently closed.</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+
+{% block title %}AURORA'27 | Events{% endblock %}
+
+{% block content %}
+    <section class="events-header">
+        <p class="section-label" style="margin-top: 20px;">DISCOVER YOUR EXPERIENCE</p>
+        <h1>Explore Lights in <span>Aurora</span></h1>
+        <p class="events-subtitle">
+            From groundbreaking technology to extraordinary creativity,
+            find your place in AURORA universe.
+        </p>
+        <div class="event-count">
+            <strong>{{ events|length }}</strong>
+            <span>EXPERIENCES TO DISCOVER</span>
+        </div>
+    </section>
+    <section class="event-discovery">
+        <div class="event-controls">
+            <input type="search" id="eventSearch" placeholder="Search events..." aria-label="Search events">
+            <select id="categoryFilter" aria-label="Filter by category">
+                <option value="all">All Categories</option>
+                <option value="technical">Technical</option>
+                <option value="management">Management</option>
+                <option value="cultural">Cultural</option>
+                <option value="creative">Creative</option>
+                <option value="science & knowledge">Science & Knowledge</option>
+                <option value="gaming">Gaming</option>
+            </select>
+        </div>
+        <div class="events-grid" id="eventsGrid">
+            {% for event in events %}
+            <article class="event-card" data-category="{{ event[4]|lower }}">
+                <div class="card-top">
+                    <span class="category-tag">{{ event[4] }}</span>
+                    <span class="event-number">{{ "%02d"|format(loop.index) }}</span>
+                </div>
+                <div class="card-content">
+                    <h2>{{ event[1] }}</h2>
+                    <p>{{ event[3] }}</p>
+                </div>
+                <div class="card-footer">
+                    <a href="/events/{{ event[2] }}">Explore Event -></a>
+                </div>
+            </article>
+            {% else %}
+            <p class="empty-events">
+                No events are available right now.
+            </p>
+            {% endfor %}
+        </div>
+        <p id="noResults" class="no-results" hidden>
+            No matching events found. Try another search.
+        </p>
+    </section>
+<script src="{{ url_for('static', filename='js/events.js') }}"></script>
+{% endblock %}

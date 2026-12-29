@@ -1,0 +1,114 @@
+{% extends "layout.html" %}
+
+{% block title %}AURORA'27 | Dashboard{% endblock %}
+
+{% block content %}
+    <section class="dashboard-section">
+        <div class="dashboard-header">
+            <div>
+                <p class="section-label">AURORA 2027 / PARTICIPANT PORTAL</p>
+                <h1>WELCOME BACK, {{ participant[0].upper() }}!</h1>
+                <p class="dashboard-subtitle">
+                Your personal space to explore your AURORA journey.
+                </p>
+            </div>
+            <div class="dashboard-id-card">
+                <p>YOUR AURORA ID</p>
+                <h2>{{ participant[1] }}</h2>
+            </div>
+        </div>
+        <div class="dashboard-countdown">
+            <div class="dashboard-countdown-heading">
+                <span>✦ AURORA 2027</span>
+                <p>THE COUNTDOWN BEGINS</p>
+            </div>
+            <div class="countdown-timer">
+                <div class="countdown-unit">
+                    <span id="dashboard-days">00</span>
+                    <small>DAYS</small>
+                </div>
+                <div class="countdown-colon">:</div>
+                <div class="countdown-unit">
+                    <span id="dashboard-hours">00</span>
+                    <small>HOURS</small>
+                </div>
+                <div class="countdown-colon">:</div>
+                <div class="countdown-unit">
+                    <span id="dashboard-minutes">00</span>
+                    <small>MINUTES</small>
+                </div>
+                <div class="countdown-colon">:</div>
+                <div class="countdown-unit">
+                <span id="dashboard-seconds">00</span>
+                <small>SECONDS</small>
+                </div>
+            </div>
+        </div>
+        <p class="dashboard-countdown-date">
+        ✦ 05 FEBRUARY 2027 ✦
+        </p>
+        <div class="dashboard-grid">
+            <div class="dashboard-card events-card">
+                <div class="events-heading">
+                    <div>
+                        <p class="card-label">YOUR AURORA JOURNEY</p>
+                        <h2>My Registered Events</h2>
+                    </div>
+                    <a href="{{ url_for('events') }}">Explore More +</a>
+                </div>
+                {% if registered_events %}
+                    <div class="registered-events-list">
+                        {% for event in registered_events %}
+                            <div class="registered-event">
+                                <div>
+                                    <h3>{{ event[0] }}</h3>
+                                    <p>{{ event[6] }}</p>
+                                </div>
+                                <div class="registered-event-info">
+                                    <span>{{ event[2].strftime("%d %b %Y") if event[2] else "Date TBA" }}</span>
+                                    <span>{{ event[3].strftime("%H:%M") if event[3] else "Time TBA" }}</span>
+                                    <span>{{ event[5] or "Venue TBA" }}</span>
+                                </div>
+                                <a href="{{ url_for('event_detail', slug=event[1]) }}">View Event →</a>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="empty-events">
+                        <p>You haven't registered for any events yet.</p>
+                        <a href="{{ url_for('events') }}">Discover Events</a>
+                    </div>
+                {% endif %}
+            </div>
+            <div class="dashboard-card profile-card">
+                <p class="card-label">PARTICIPANT PROFILE</p>
+                <h2>My Details</h2>
+                <div class="profile-detail">
+                    <span>Full Name</span>
+                    <strong>{{ participant[0] }}</strong>
+                </div>
+                <div class="profile-detail">
+                    <span>Email</span>
+                    <strong>{{ participant[2] }}</strong>
+                </div>
+                <div class="profile-detail">
+                    <span>Institution</span>
+                    <strong>{{ participant[3] or "Not provided" }}</strong>
+                </div>
+                <div class="profile-detail">
+                    <span>Registered Events</span>
+                    <strong>{{ registered_events|length }}</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block scripts %}
+
+{% if category_counts %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endif %}
+
+{% endblock %}
