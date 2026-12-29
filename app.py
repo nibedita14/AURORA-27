@@ -1,6 +1,7 @@
 import os
 
 from collections import defaultdict
+from dotenv import load_dotenv
 from db import get_db_connection
 from psycopg.errors import UniqueViolation
 from flask import Flask, render_template, request, session, redirect, url_for, flash
@@ -8,13 +9,11 @@ from werkzeug.security import generate_password_hash, check_password_hash
 
 from helpers import login_required
 
+load_dotenv()
+
 app = Flask(__name__)
 
-app.config["SECRET_KEY"] = os.environ.get(
-    "SECRET_KEY",
-    "dev-key-change-before-deployment"
-)
-
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY")
 
 @app.route("/")
 def home():

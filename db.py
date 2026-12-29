@@ -1,12 +1,15 @@
 import os
-
 import psycopg
 from dotenv import load_dotenv
 
 load_dotenv()
 
-
 def get_db_connection():
+    database_url = os.getenv("DATABASE_URL")
+
+    if database_url:
+        return psycopg.connect(database_url, sslmode="require")
+
     return psycopg.connect(
         host=os.getenv("DB_HOST"),
         dbname=os.getenv("DB_NAME"),
