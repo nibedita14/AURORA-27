@@ -2700,9 +2700,6 @@ body {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    background: rgba(121, 87, 255, 0.13);
-    border: 1px solid rgba(121, 87, 255, 0.5);
-    border-radius: 10px;
 }
 
 .day-number span {
@@ -2827,7 +2824,6 @@ body {
     color: #35D9F5;
     background: rgba(53, 217, 245, 0.09);
     border: 1px solid rgba(53, 217, 245, 0.2);
-    border-radius: 30px;
     padding: 6px 12px;
     font-size: 10px;
     letter-spacing: 1px;
