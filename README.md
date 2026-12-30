@@ -2,6 +2,8 @@
 
 AURORA is a three-day multidisciplinary university festival concept that brings together technology, science, management, creativity, culture and gaming under one roof. Designed as a space for curious minds, passionate creators and competitive spirits, AURORA celebrates the freedom to explore, the courage to experiment and the excitement of discovering something new.
 
+## Live Website Link - https://aurora-27.vercel.app/
+
 ## Features
 
 - **Homepage:** Festival introduction, countdown timer, and navigation.
